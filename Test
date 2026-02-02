@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แบบสอบถาม</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#74ebd5,#acb6e5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 360px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+}
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>📋 แบบสอบถาม</h2>
+
+<input id="q1" placeholder="1. ชอบกินอะไร">
+<input id="q2" placeholder="2. ชอบสีอะไร">
+<input id="q3" placeholder="3. ชอบฟลุ๊คมั้ย">
+<input id="q4" placeholder="4. ฟลุ๊คร้องเพลงเพราะมั้ย">
+<input id="q5" placeholder="5. ยังโอมหรือยังเจ">
+
+<button onclick="send()">🚀 ส่งคำตอบ</button>
+</div>
+
+<script>
+function send(){
+    fetch("http://localhost:3000/send", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            q1: q1.value,
+            q2: q2.value,
+            q3: q3.value,
+            q4: q4.value,
+            q5: q5.value
+        })
+    }).then(()=>alert("ส่งแล้ว 😎"));
+}
+</script>
+</body>
+</html>
